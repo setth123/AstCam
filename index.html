@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0505">
+  <meta name="description" content="Ứng dụng chụp và xử lý ảnh thiên văn trên điện thoại.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon-192.png" type="image/png">
+  <link rel="stylesheet" href="./css/app.css">
+  <title>AstCam</title>
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <h1>AstCam</h1>
+      <span>ẢNH THIÊN VĂN</span>
+    </header>
+    <section class="camera" aria-labelledby="camera-title">
+      <h2 id="camera-title">Camera</h2>
+      <video id="preview" autoplay playsinline muted aria-label="Xem trước camera"></video>
+      <p id="status" class="status" role="status" aria-live="polite">Mở camera để xem và chỉnh thông số.</p>
+      <button id="open-camera" class="primary" type="button">Mở camera</button>
+      <div id="controls"></div>
+      <button id="capture" type="button" disabled>Chụp ảnh thử</button>
+      <button id="measure" type="button" disabled>Đo hai lần chụp</button>
+      <p id="timing" role="status"></p>
+      <img id="photo" alt="Ảnh chụp thử" hidden>
+      <a id="download" hidden download="astcam-anh-thu.jpg">Lưu ảnh thử</a>
+    </section>
+    <section class="burst" aria-labelledby="burst-title">
+      <h2 id="burst-title">Chụp liên tục</h2>
+      <p>Phơi sáng dùng giá trị thực của camera ở trên.</p>
+      <label for="frame-count">Số khung</label>
+      <input id="frame-count" type="number" min="1" max="1000" step="1" value="50">
+      <label for="interval">Khoảng nghỉ giữa các khung (giây)</label>
+      <input id="interval" type="number" min="0" max="3600" step="1" value="0">
+      <label for="delay">Hẹn giờ trước khi chụp (giây)</label>
+      <input id="delay" type="number" min="0" max="3600" step="1" value="0">
+      <p id="burst-status" role="status" aria-live="polite">Mở camera để bắt đầu.</p>
+      <button id="start-burst" type="button" class="primary" disabled>Bắt đầu chụp</button>
+      <button id="cancel-burst" type="button" disabled>Hủy chụp</button>
+      <h3>Phiên đã lưu</h3>
+      <div id="sessions" aria-live="polite">Đang tải phiên…</div>
+    </section>
+    <section class="review" aria-labelledby="review-title" hidden>
+      <h2 id="review-title">Xem lại khung</h2>
+      <p id="review-status" role="status" aria-live="polite"></p>
+      <button id="process" type="button" class="primary" disabled>Stack các khung được giữ</button>
+      <button id="cancel-process" type="button" disabled>Hủy xử lý</button>
+      <div id="review-grid"></div>
+    </section>
+    <section id="result" class="review" hidden aria-labelledby="result-title">
+      <h2 id="result-title">Ảnh kết quả</h2>
+      <p id="result-status" role="status"></p>
+      <canvas id="result-image" aria-label="Ảnh sau khi stack và stretch"></canvas>
+      <canvas id="histogram" width="256" height="80" aria-label="Histogram ảnh kết quả"></canvas>
+      <label for="black-point">Điểm đen <output id="black-value"></output></label>
+      <input id="black-point" type="range" min="0" max="0.99" step="0.000001">
+      <label for="midtone">Midtone <output id="midtone-value"></output></label>
+      <input id="midtone" type="range" min="0.000001" max="0.999999" step="0.000001">
+      <button id="save-png" type="button">Lưu PNG</button>
+    </section>
+  </main>
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

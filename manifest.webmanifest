@@ -1,0 +1,14 @@
+{
+  "name": "AstCam – Ảnh thiên văn",
+  "short_name": "AstCam",
+  "description": "Chụp và xử lý ảnh thiên văn trên điện thoại.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b0505",
+  "theme_color": "#0b0505",
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
